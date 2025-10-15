@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Página Principal — Watson Matias</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .btn {
+      background-color: #ff9800;
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .btn:hover {
+      background-color: #ffc107;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .btn {
+        width: 80%;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 Bem-vindo ao Meu Portfólio</h1>
+  <div class="menu">
+    <button class="btn" onclick="location.href='curriculo.html'">📄 Ver Currículo</button>
+    <button class="btn" onclick="location.href='galeria.html'">🖼️ Galeria Multimédia</button>
+    <button class="btn" onclick="location.href='formulario.html'">📝 Formulário Completo</button>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Watson Matias — Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>

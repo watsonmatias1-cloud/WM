@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário Completo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+      color: #333;
+      padding: 30px;
+    }
+
+    .form-container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #0b3d91;
+      margin-bottom: 25px;
+    }
+
+    form label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="number"],
+    form input[type="tel"],
+    form input[type="date"],
+    form input[type="time"],
+    form input[type="file"],
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    form input:focus,
+    form textarea:focus,
+    form select:focus {
+      border-color: #0b3d91;
+      outline: none;
+    }
+
+    fieldset {
+      border: 2px solid #0b3d91;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    legend {
+      padding: 0 10px;
+      font-weight: bold;
+      color: #0b3d91;
+    }
+
+    .checkbox-group, .radio-group {
+      margin-top: 10px;
+    }
+
+    .checkbox-group label,
+    .radio-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: normal;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #0b3d91;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #072f6b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Formulário Completo</h1>
+
+    <form action="#" method="POST" enctype="multipart/form-data">
+      
+      <fieldset>
+        <legend>Informações Pessoais</legend>
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="dataNascimento">Data de Nascimento:</label>
+        <input type="date" id="dataNascimento" name="dataNascimento">
+
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="Ex: 841234567" pattern="[0-9]{9}">
+        
+        <label for="hora">Hora de Cadastro:</label>
+        <input type="time" id="hora" name="hora">
+
+        <label for="mensagem">Comentário:</label>
+        <textarea id="mensagem" name="mensagem" rows="5" cols="50"></textarea>
+      </fieldset>
+
+      
+      <fieldset>
+        <legend>Curso e Formação</legend>
+
+        <label for="curso">Curso:</label>
+        <select id="curso" name="curso">
+          <option value="">--Seleccione--</option>
+          <option value="programacao">--Programação--</option>
+          <option value="redes">--Redes--</option>
+          <option value="design">--Design--</option>
+        </select>
+
+        <label for="formacao">Formação Académica:</label>
+        <input type="text" id="formacao" name="formacao">
+      </fieldset>
+
+      
+      <fieldset>
+        <legend>Género</legend>
+        <div class="radio-group">
+          <label><input type="radio" name="genero" value="Masculino"> Masculino</label>
+          <label><input type="radio" name="genero" value="Feminino"> Feminino</label>
+          <label><input type="radio" name="genero" value="Outro"> Outro</label>
+        </div>
+      </fieldset>
+
+      
+      <fieldset>
+        <legend>Áreas de Interesse</legend>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="interesse" value="Musica"> Música</label>
+          <label><input type="checkbox" name="interesse" value="Desporto"> Desporto</label>
+          <label><input type="checkbox" name="interesse" value="Tecnologia"> Tecnologia</label>
+          <label><input type="checkbox" name="interesse" value="Leitura"> Leitura</label>
+        </div>
+      </fieldset>
+
+
+      <fieldset>
+        <lege
+

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Currículo — Watson Matias</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --azul-vivo: #e5e3f0;
+      --cinza-claro: #f9f9f9;
+      --verde-vivo: #28a745;
+      --laranja-vivo: #ff9800;
+      --branco: #ffffff9d;
+      --preto: #000000;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--cinza-claro);
+      margin: 0;
+      padding: 0;
+      color: var(--preto);
+    }
+
+    /* Barra de Navegação */
+    nav {
+      background: var(--branco);
+      color: var(--azul-vivo);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: var(--preto);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover {
+      background: var(--laranja-vivo);
+      color: var(--preto);
+    }
+
+    /* Botão de idioma */
+    .language-toggle {
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: var(--preto);
+      transition: color 0.3s;
+    }
+
+    .language-toggle:hover {
+      color: var(--laranja-vivo);
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      background: var(--branco);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      padding: 20px;
+      background-color: var(--azul-vivo);
+      color: var(--laranja-vivo);
+      align-items: center;
+    }
+
+    .info h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .meta, .small {
+      font-size: 0.9rem;
+    }
+
+    .personal-info {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--preto);
+    }
+
+    .personal-info p {
+      margin: 5px 0;
+    }
+
+    .photo-area {
+      width: 30%;
+      height: 200px;
+      background: url('Desktop/Css&Html/Watson.jpeg') no-repeat center center;
+      background-size: cover;
+      border-radius: 8px;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      color: var(--preto);
+      border-left: 5px solid var(--laranja-vivo);
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* Projetos */
+    .projetos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .caixa-projeto {
+      background: var(--laranja-vivo);
+      color: var(--preto);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(1, 11, 68, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .caixa-projeto:hover {
+      transform: scale(1.05);
+    }
+
+    /* Formação */
+    .formacao-item {
+      background: var(--verde-vivo);
+      color: var(--preto);
+      margin-bottom: 15px;
+      padding: 10px;
+      border-left: 5px solid var(--azul-vivo);
+      animation: slidein 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .formacao-item:nth-child(1) { animation-delay: 0.2s; }
+    .formacao-item:nth-child(2) { animation-delay: 0.4s; }
+    .formacao-item:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes slidein {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Idiomas */
+    #idiomas .idioma {
+      margin-bottom: 20px;
+    }
+
+    #idiomas h3 {
+      margin-bottom: 5px;
+      color: var(--preto);
+    }
+
+    .barra {
+      background-color: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 20px;
+      margin-bottom: 10px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .progresso {
+      background-color: var(--laranja-vivo);
+      height: 100%;
+      text-align: right;
+      padding-right: 8px;
+      line-height: 20px;
+      color: var(--branco);
+      font-weight: bold;
+      transition: width 1s ease-in-out;
+    }
+
+    .andamento {
+      color: rgb(23, 23, 24);
+      font-weight: bold;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 1; }
+      to { opacity: 0.4; }
+    }
+
+    /* Competências Técnicas */
+    .competencias ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .competencias li {
+      background: var(--laranja-vivo);
+      color: var(--preto);
+      padding: 8px;
+      border-radius: 8px;
+      margin: 5px 0;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+    }
+
+    .competencias li:hover {
+      transform: translateX(5px);
+    }
+
+    footer {
+      background: var(--azul-vivo);
+      color: var(--preto);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      color: var(--preto);
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: var(--laranja-vivo);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .projetos {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .photo-area {
+        height: 250px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra de Navegação -->
+  <nav>
+    <ul>
+      <li><a href="#sobre">Sobre Mim</a></li>
+      <li><a href="#objetivo">Objetivo Profissional</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#formacao">Formação</a></li>
+      <li><a href="#competencias">Competências Técnicas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+
+    <!-- Botão para alternar idioma -->
+    <div class="language-toggle" id="language-toggle">
+      <i class="fas fa-globe"></i>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <div class="info">
+        <h1>Watson Matias Arão Banda</h1>
+        <div class="meta">18 anos • CV5</div>
+        <div class="small">
+          <strong>Telefone:</strong> <a href="tel:843357849">843357849</a> &nbsp;•&nbsp;
+          <strong>Email:</strong> <a href="mailto:watsonmatias1@gmail.com">watsonmatias1@gmail.com</a>
+        </div>
+        <div class="personal-info">
+          <p><strong>Filiação:</strong> Mãe - Emilia Arão, Pai - Emidio Banda</p>
+          <p><strong>Nº BI:</strong> 110108897009j</p>
+          <p><strong>Data de Nascimento:</strong> 05/03/2007</p>
+          <p><strong>Residência:</strong> RUA A Q.1 casa 72, Patrice Lumumba, Matola</p>
+        </div>
+      </div>
+      <div class="imgBox">
+        <div class="box">
+          <img src="Watson.jpeg" alt="Foto de Watson Matias" style="width:100%; border-radius:8px;">
+        </div>
+      </div>
+    </header>
+
+    <!-- Seção Sobre Mim -->
+    <section id="sobre">
+      <h2>Sobre Mim</h2>
+      <p>Sou Watson Matias, um jovem apaixonado por tecnologia e soluções inovadoras. Atualmente sou estudante de TI, com foco em programação web, suporte informático e desenvolvimento de sistemas. Tenho experiência em criação de sites responsivos, gestão de bancos de dados e programação orientada a objetos. Meu objetivo é aplicar meus conhecimentos para ajudar pessoas e empresas a crescerem através da tecnologia, sempre buscando aprender e evoluir como profissional.</p>
+    </section>
+
+    <!-- Seção Objetivo Profissional -->
+    <section id="objetivo">
+      <h2>Objetivo Profissional</h2>
+      <p>Desenvolver minha carreira na área de tecnologia, contribuindo com soluções inovadoras para empresas e indivíduos, aprimorando continuamente minhas habilidades e alcançando excelência em programação web e suporte técnico.</p>
+    </section>
+
+    <!-- Seção Projetos -->
+    <section id="projetos">
+      <h2>Projetos Realizados</h2>
+      <div class="projetos">
+        <div class="caixa-projeto">
+          Desenvolvimento de sites pessoais com HTML, CSS e JavaScript, aplicando princípios de responsividade e acessibilidade.
+        </div>
+        <div class="caixa-projeto">
+          Criação de sistema simples de gestão de vendas e clientes com uso de UML, banco de dados e programação orientada a objetos.
+        </div>
+        <div class="caixa-projeto">
+          Automação de tarefas como backups e organização de ficheiros. Suporte técnico em redes e manutenção de sistemas.
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Formação -->
+    <section id="formacao">
+      <h2>Formação Académica</h2>
+      <div class="formacao-item">
+        <strong>Ensino Primário:</strong><br>
+        EPC 7 de Setembro (2013-2019)
+      </div>
+      <div class="formacao-item">
+        <strong>Ensino Secundário:</strong><br>
+        ESC São Francisco de Assis (2020-2022)
+      </div>
+      <div class="formacao-item">
+        <strong>Ensino Técnico:</strong><br>
+        <ul>
+          <li>1º Ano – Electricidade Industrial (2023)</li>
+          <li>2º Ano – Suporte Informático (2024)</li>
+          <li>3º Ano – Programação Web <span class="andamento">(em andamento)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Seção Competências Técnicas -->
+    <section id="competencias" class="competencias">
+      <h2>Competências Técnicas</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Excel</li>
+        <li>PowerPoint</li>
+        <li>Word</li>
+        <li>Capacidade de aprendizado rápido</li>
+      </ul>
+    </section>
+
+    <!-- Seção Idiomas -->
+    <section id="idiomas">
+      <h2><i class="fas fa-language"></i> Idiomas</h2>
+
+      <div class="idioma">
+        <h3>Português</h3>
+        <p>Falado</p>
+        <div class="barra">
+          <div class="progresso" style="width: 100%;">100%</div>
+        </div>
+        <p>Escrito</p>
+        <div class="barra">
+          <div class="progresso" style="width: 100%;">100%</div>
+        </div>
+      </div>
+
+      <div class="idioma">
+        <h3>Inglês</h3>
+        <p>Falado</p>
+        <div class="barra">
+          <div class="progresso" style="width: 95%;">95%</div>
+        </div>
+        <p>Escrito</p>
+        <div class="barra">
+          <div class="progresso" style="width: 95%;">95%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé / Contato -->
+    <footer id="contato">
+      <p>&copy; 2025 Watson Matias</p>
+      <div class="social-icons">
+        <a href="https://wa.me/843357849" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/fyp.maximun_12?igsh=NjhlbmlqempoMGVm" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/seuusuario" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
